@@ -1,11 +1,13 @@
 
-/* ================================================
+/* =====================================================
    SABARISH & BRINDHA
-   PREMIUM WEDDING INVITATION
-   CLEAN RESPONSIVE STYLESHEET
-================================================ */
+   PREMIUM TEMPLE WEDDING INVITATION
+   CLEAN MASTER STYLESHEET
+   Desktop | Tablet | Mobile | iPhone
+===================================================== */
 
-/* 01. FONTS & VARIABLES */
+/* 01. FONTS & DESIGN SYSTEM
+===================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
 
@@ -13,6 +15,8 @@
   --maroon: #270d16;
   --deep-maroon: #16070d;
   --wine: #4b1727;
+  --wine-light: #702d45;
+
   --gold: #d8b46a;
   --light-gold: #f2dfaa;
   --cream: #fff5df;
@@ -21,6 +25,9 @@
   --tamil-font: "Noto Serif Tamil", serif;
   --display-font: "Cinzel", serif;
   --body-font: "Playfair Display", serif;
+
+  --gold-border: rgba(216,180,106,.65);
+  --soft-shadow: 0 15px 45px rgba(0,0,0,.35);
 }
 
 * {
@@ -28,14 +35,20 @@
 }
 
 html {
+  min-height: 100%;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+
   color: var(--cream);
   background: var(--deep-maroon);
+
   font-family: var(--body-font);
 }
 
@@ -48,24 +61,33 @@ button {
   font: inherit;
 }
 
+img {
+  max-width: 100%;
+}
+
 .ambient-background {
   position: fixed;
   inset: 0;
   z-index: -2;
+  pointer-events: none;
+
   background:
     radial-gradient(circle at 15% 15%, rgba(130,70,40,.18), transparent 32%),
     radial-gradient(circle at 85% 80%, rgba(126,80,32,.15), transparent 35%),
     var(--deep-maroon);
 }
 
-/* ================================================
-   02. SCREEN CONTROL
-================================================ */
+/* =====================================================
+   02. COMMON SCREEN SYSTEM
+===================================================== */
 
 .screen {
   display: none;
+  position: relative;
+
   width: 100%;
   min-height: 100vh;
+  min-height: 100svh;
 }
 
 .screen.active {
@@ -74,10 +96,12 @@ button {
 
 .welcome-screen {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
   align-items: center;
   justify-content: center;
+
+  min-height: 100vh;
+  min-height: 100svh;
+
   overflow: hidden;
   isolation: isolate;
 
@@ -90,32 +114,29 @@ button {
 .welcome-screen::after {
   content: "";
   position: absolute;
-  pointer-events: none;
+  inset: 15px;
   z-index: -1;
-}
 
-.welcome-screen::before {
-  inset: 14px;
-  border: 1px solid rgba(216,180,106,.55);
-  outline: 1px solid rgba(216,180,106,.2);
-  outline-offset: 7px;
+  border: 1px solid rgba(216,180,106,.35);
+  pointer-events: none;
 }
 
 .welcome-screen::after {
-  inset: 28px;
-  border: 1px solid rgba(216,180,106,.18);
+  inset: 25px;
+  border-color: rgba(216,180,106,.15);
 }
 
-/* ================================================
-   03. FIRST SCREEN — TEMPLE FRAME
-================================================ */
+/* =====================================================
+   03. TEMPLE WELCOME — SCREEN ONE
+===================================================== */
 
 #coupleWelcomeScreen {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
 }
 
-.welcome-frame-layer {
+#coupleWelcomeScreen .welcome-frame-layer {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -124,253 +145,190 @@ button {
   align-items: center;
   justify-content: center;
 
-  width: 100%;
-  height: 100%;
-
-  overflow: hidden;
   pointer-events: none;
+  overflow: hidden;
 }
 
 #coupleWelcomeScreen .welcome-frame {
   display: block;
+
   width: auto;
-  height: 98svh;
-  max-width: 50vw;
+  height: 96svh;
+  max-width: 55vw;
 
   object-fit: contain;
   object-position: center;
 
   opacity: 1;
-  mix-blend-mode: normal;
 }
 
-/* ================================================
-   04. SHIVA & PARVATI — FIXED POSITION
-================================================ */
+/* Shiva and Parvati */
 
 #coupleWelcomeScreen .divine-cutout {
   position: absolute;
   bottom: 0;
+  z-index: 2;
 
-  width: clamp(300px, 35vw, 500px);
-  height: 92svh;
-  max-height: 92svh;
+  width: clamp(260px, 34vw, 510px);
+  height: 91svh;
+  max-height: 91svh;
 
   object-fit: contain;
   object-position: center bottom;
 
-  z-index: 2;
-  opacity: 1;
   pointer-events: none;
 }
 
 #coupleWelcomeScreen .shiva-cutout {
-  left: 2%;
-  right: auto;
-  animation: shivaArrive 2s ease-out both;
+  left: 1%;
+  animation: shivaArrive 1.8s ease-out both;
 }
 
 #coupleWelcomeScreen .parvati-cutout {
-  right: 2%;
-  left: auto;
-  animation: parvatiArrive 2s ease-out both;
+  right: 1%;
+  animation: parvatiArrive 1.8s ease-out both;
 }
 
 @keyframes shivaArrive {
   from {
-    transform: translateX(-50px);
     opacity: 0;
+    transform: translateX(-45px);
   }
   to {
-    transform: translateX(0);
     opacity: 1;
+    transform: translateX(0);
   }
 }
 
 @keyframes parvatiArrive {
   from {
-    transform: translateX(50px);
     opacity: 0;
+    transform: translateX(45px);
   }
   to {
-    transform: translateX(0);
     opacity: 1;
+    transform: translateX(0);
   }
 }
 
-/* ================================================
-   05. FIRST SCREEN — CENTRAL CONTENT
-================================================ */
+/* Central invitation panel */
 
 #coupleWelcomeScreen .temple-welcome-content {
   position: absolute;
   top: 50%;
   left: 50%;
-
-  transform: translate(-50%, -50%);
+  z-index: 4;
 
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 
-  width: min(620px, 48vw);
-  max-width: 620px;
+  width: min(570px, 43vw);
+  padding: 24px 15px;
+  gap: 5px;
 
-  padding: 20px 12px;
-  margin: 0;
-  gap: 7px;
-
+  transform: translate(-50%, -50%);
   text-align: center;
-  z-index: 4;
 }
 
 #coupleWelcomeScreen .temple-welcome-content > * {
-  margin-left: 0;
-  margin-right: 0;
+  max-width: 100%;
 }
 
 #coupleWelcomeScreen .top-blessing,
 #coupleWelcomeScreen .bottom-blessing {
-  color: #F5DFAE;
+  color: #f4dba7;
+
   font-family: var(--tamil-font);
-  font-size: clamp(22px, 2.2vw, 30px);
+  font-size: clamp(18px, 1.8vw, 25px);
   font-weight: 700;
-  line-height: 1.7;
-  text-shadow: 0 2px 8px #16070d;
-  text-align: center;
+  line-height: 1.8;
+
+  text-shadow: 0 2px 8px rgba(0,0,0,.8);
 }
 
 #coupleWelcomeScreen .top-blessing {
-  margin: 5px 0 10px;
+  margin: 0 0 10px;
 }
 
 #coupleWelcomeScreen .bottom-blessing {
-  margin: 25px 0 0;
-  transform: translateY(25px);
+  margin: 15px 0 0;
 }
 
 #coupleWelcomeScreen .eyebrow {
-  color: #F5DFAE;
+  margin: 5px 0 12px;
+
+  color: var(--light-gold);
   font-family: var(--display-font);
-  font-size: clamp(20px, 2.2vw, 28px);
-  font-weight: 700;
+  font-size: clamp(13px, 1.5vw, 19px);
+  font-weight: 600;
   letter-spacing: .13em;
+  line-height: 1.7;
+
+  text-shadow: 0 2px 8px rgba(0,0,0,.8);
+}
+
+#coupleWelcomeScreen .temple-welcome-content h1 {
+  margin: 7px 0;
+
+  color: #f8e5b8;
+  font-family: var(--display-font);
+  font-size: clamp(38px, 4.5vw, 62px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .035em;
+  white-space: nowrap;
+
+  text-shadow: 0 3px 12px rgba(0,0,0,.9);
+}
+
+#coupleWelcomeScreen .weds-text {
+  display: block;
+  margin: 5px 0;
+
+  color: #edc77e;
+  font-family: var(--display-font);
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 600;
+  letter-spacing: .45em;
   line-height: 1.5;
-  margin: 5px 0 10px;
-}
-
-#coupleWelcomeScreen .temple-welcome-content h1 {
-  color: #F8E5B8;
-  font-family: var(--display-font);
-  font-size: clamp(48px, 5.2vw, 70px);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: .04em;
-  margin: 8px 0;
-  white-space: nowrap;
-  text-shadow: 0 3px 12px rgba(22,7,13,.95);
-}
-
-#coupleWelcomeScreen .weds-text {
-  display: block;
-  color: #F2C77D;
-  font-family: var(--display-font);
-  font-size: clamp(30px, 3vw, 42px);
-  font-weight: 700;
-  letter-spacing: .5em;
-  line-height: 1.4;
-  margin: 8px 0;
-  text-shadow: 0 2px 8px #16070d;
 }
 
 #coupleWelcomeScreen .welcome-date {
-  color: #F8E5B8;
-  font-family: var(--display-font);
-  font-size: clamp(34px, 3.8vw, 48px);
-  font-weight: 700;
-  letter-spacing: .16em;
-  line-height: 1.4;
   margin: 12px 0;
-  white-space: nowrap;
-  text-shadow: 0 3px 10px #16070d;
-}
 
-#coupleWelcomeScreen .welcome-date span {
-  color: #F2C77D;
-  padding: 0 8px;
-}
-
-/* Couple names */
-
-#coupleWelcomeScreen .temple-welcome-content h1 {
-  color: #64243B;
+  color: #f8e5b8;
   font-family: var(--display-font);
-
-  font-size: clamp(66px, 7vw, 92px);
+  font-size: clamp(27px, 3.3vw, 43px);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: .06em;
-
-  margin: 8px 0;
-  white-space: nowrap;
-
-  text-shadow: 0 2px 3px rgba(255,255,255,.55);
-}
-
-/* WEDS */
-
-#coupleWelcomeScreen .weds-text {
-  display: block;
-  color: #A34D65;
-
-  font-family: var(--display-font);
-  font-size: clamp(38px, 4vw, 50px);
-
-  font-weight: 700;
-  letter-spacing: .65em;
-  line-height: 1.4;
-
-  margin: 10px 0;
-}
-
-/* Wedding date */
-
-#coupleWelcomeScreen .welcome-date {
-  color: #713247;
-  font-family: var(--display-font);
-
-  font-size: clamp(46px, 4.8vw, 60px);
-  font-weight: 700;
-  letter-spacing: .22em;
-
-  line-height: 1.4;
-  margin: 14px 0;
-
+  letter-spacing: .12em;
   white-space: nowrap;
 }
 
 #coupleWelcomeScreen .welcome-date span {
-  color: #A34D65;
-  padding: 0 10px;
+  color: var(--gold);
+  padding: 0 5px;
 }
 
-/* Divider */
+/* =====================================================
+   04. ORNAMENT DIVIDER
+===================================================== */
 
 .ornament-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 13px;
 
-  margin: 18px auto;
+  margin: 15px auto;
   color: var(--gold);
 }
 
 .ornament-divider::before,
 .ornament-divider::after {
   content: "";
-  width: 65px;
+  width: 55px;
   height: 1px;
 
   background: linear-gradient(90deg, transparent, var(--gold));
@@ -380,9 +338,9 @@ button {
   transform: rotate(180deg);
 }
 
-/* ================================================
-   06. PREMIUM BUTTONS
-================================================ */
+/* =====================================================
+   05. PREMIUM BUTTONS
+===================================================== */
 
 .gold-button {
   display: inline-flex;
@@ -394,7 +352,7 @@ button {
   padding: 13px 28px;
 
   border: 1px solid var(--light-gold);
-  border-radius: 8px;
+  border-radius: 6px;
 
   color: #32131a;
 
@@ -412,21 +370,17 @@ button {
   font-family: var(--display-font);
   font-size: .9rem;
   font-weight: 700;
-  letter-spacing: .08em;
+  letter-spacing: .06em;
 
   text-decoration: none;
   cursor: pointer;
 
-  transition:
-    transform .25s ease,
-    box-shadow .25s ease,
-    filter .25s ease;
+  transition: transform .25s ease, filter .25s ease;
 }
 
 .gold-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(0,0,0,.35);
-  filter: brightness(1.06);
+  filter: brightness(1.08);
 }
 
 .gold-button:focus-visible,
@@ -435,157 +389,213 @@ button {
   outline-offset: 5px;
 }
 
-/* First screen button */
-
 #coupleWelcomeScreen .gold-button {
-  min-width: 210px;
-  min-height: 64px;
-
-  padding: 19px 50px;
+  min-width: 195px;
+  min-height: 54px;
   margin: 12px 0;
+  padding: 14px 30px;
 
-  color: #FFF5EA;
-  background: linear-gradient(135deg, #8B4057, #64243B);
-  border: 1px solid #C58A83;
+  color: #fff5ea;
+  background: linear-gradient(135deg, #8b4057, #64243b);
+  border: 1px solid #c58a83;
 
-  font-size: clamp(28px, 3vw, 36px);
+  font-size: 17px;
 }
 
-/* ================================================
-   07. SECOND SCREEN — VINAYAGAR
-================================================ */
+/* =====================================================
+   06. VINAYAGAR WELCOME — SCREEN TWO
+===================================================== */
 
 .vinayagar-screen {
+  position: relative;
+  isolation: isolate;
+
+  display: none;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 35px 20px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(112,43,57,.42), transparent 65%),
+    linear-gradient(145deg, #19070e, #481625 55%, #1b080f);
 }
+
+/* Decorative frame */
 
 .vinayagar-screen .welcome-frame-layer {
-  z-index: -1;
-}
-
-.welcome-decoration {
   position: absolute;
-  top: 6%;
+  inset: 0;
+  z-index: 0;
 
-  color: var(--gold);
-  font-size: 1.3rem;
-  letter-spacing: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.welcome-content {
-  position: relative;
+.vinayagar-screen .welcome-frame {
+  width: auto;
+  height: 96svh;
+  max-width: 90vw;
+
+  object-fit: contain;
+  object-position: center;
+
+  opacity: .75;
+}
+
+.vinayagar-screen .welcome-decoration {
+  position: absolute;
+  top: 22px;
+  left: 50%;
   z-index: 2;
 
+  transform: translateX(-50%);
+
+  color: var(--gold);
+  font-size: 18px;
+  letter-spacing: 12px;
+  white-space: nowrap;
+}
+
+/* Main content */
+
+.vinayagar-screen .welcome-content {
+  position: relative;
+  z-index: 3;
+
   width: min(90%, 620px);
-  padding: 40px 24px;
+  margin: 0 auto;
+  padding: 25px 20px;
 
   text-align: center;
 }
 
-.tamil-blessing,
-.welcome-subtitle,
-.welcome-footer {
-  font-family: var(--tamil-font);
-}
-
 .vinayagar-screen .tamil-blessing {
-  color: #8B4057;
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  font-weight: 800;
+  margin: 0 0 10px;
+
+  color: #f2d9a8;
+  font-family: var(--tamil-font);
+  font-size: clamp(18px, 2vw, 23px);
+  font-weight: 700;
   line-height: 1.9;
 
-  text-shadow: 0 1px 2px rgba(255,255,255,.8);
+  text-shadow: 0 2px 8px rgba(0,0,0,.5);
 }
 
-.vinayagar-container {
+.vinayagar-screen .vinayagar-container {
   display: grid;
   place-items: center;
 
-  height: clamp(190px, 34vh, 310px);
-  margin: 15px auto 20px;
+  height: clamp(200px, 32vh, 310px);
+  margin: 12px auto 15px;
 }
 
-.vinayagar-image {
+.vinayagar-screen .vinayagar-image {
+  display: block;
+
   width: auto;
   height: 100%;
   max-width: min(75vw, 280px);
 
   object-fit: contain;
-
-  filter: drop-shadow(0 10px 25px rgba(0,0,0,.45));
+  filter: drop-shadow(0 10px 22px rgba(0,0,0,.45));
 }
 
 .vinayagar-screen .welcome-title {
   margin: 12px 0;
 
-  color: #762B48;
+  color: #f0d4ad;
   font-family: var(--display-font);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 600;
+  line-height: 1.4;
 
-  font-size: clamp(2.5rem, 5.5vw, 4rem);
-  font-weight: 700;
-  line-height: 1.3;
-
-  text-shadow: 0 2px 5px rgba(255,255,255,.8);
+  text-shadow: 0 3px 12px rgba(0,0,0,.5);
 }
 
 .vinayagar-screen .welcome-subtitle {
-  color: #9A526A;
-  font-size: clamp(1.3rem, 3vw, 1.9rem);
-  font-weight: 700;
-  line-height: 1.8;
-}
+  margin: 8px 0;
 
-.welcome-description {
-  max-width: 430px;
-  margin: 20px auto 25px;
-
-  color: #492333;
-  font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+  color: #f1c5d0;
+  font-family: var(--tamil-font);
+  font-size: clamp(17px, 2vw, 22px);
   font-weight: 600;
-  line-height: 2;
-
-  text-shadow: 0 1px 3px rgba(255,255,255,.7);
+  line-height: 1.9;
 }
 
-.invitation-button {
+.vinayagar-screen .ornament-divider {
+  margin: 15px auto;
+}
+
+.vinayagar-screen .welcome-description {
+  max-width: 440px;
+  margin: 15px auto 25px;
+
+  color: #e9d6c5;
+  font-size: clamp(14px, 1.5vw, 17px);
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+.vinayagar-screen .invitation-button {
+  position: relative;
+
   flex-direction: column;
   gap: 5px;
 
   min-width: 260px;
-  padding: 17px 34px;
+  min-height: 65px;
+  padding: 13px 35px;
 
-  color: #FFF5EA;
-  background: linear-gradient(135deg, #8B4057, #61263F);
+  border: 1px solid #e5b6a9;
+  border-radius: 6px;
 
-  border: 1px solid #E7B9B0;
-  font-size: 1.2rem;
+  color: #fff5ea;
+  background: linear-gradient(135deg, #a84e6a, #70283f);
+
+  box-shadow: 0 7px 22px rgba(0,0,0,.3);
+
+  font-size: 16px;
 }
 
-.button-tamil {
-  color: #FFF5EA;
+.vinayagar-screen .button-tamil {
+  color: #fff5ea;
   font-family: var(--tamil-font);
-  font-size: .95rem;
+  font-size: 13px;
 }
 
-.invitation-button b {
+.vinayagar-screen .invitation-button b {
   position: absolute;
-  right: 20px;
+  right: 17px;
+  color: #f5d99d;
 }
 
 .vinayagar-screen .welcome-footer {
-  position: absolute;
-  bottom: 28px;
+  position: relative;
+  z-index: 3;
 
-  color: #8B4057;
-  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  margin: 15px auto 0;
+
+  color: #eac6cf;
+  font-family: var(--tamil-font);
+  font-size: 16px;
   font-weight: 700;
+  text-align: center;
 }
 
-/* ================================================
-   08. MAIN INVITATION SCREEN
-================================================ */
+/* =====================================================
+   07. MAIN INVITATION — SCREEN THREE
+===================================================== */
 
 .main-screen {
   display: none;
@@ -599,10 +609,11 @@ button {
 .main-background {
   position: relative;
   min-height: 100vh;
+
   overflow: hidden;
+  isolation: isolate;
 
   background: #210b13;
-  isolation: isolate;
 }
 
 .divine-background-image {
@@ -611,7 +622,7 @@ button {
   z-index: -2;
 
   background:
-    linear-gradient(rgba(31,8,17,.82), rgba(31,8,17,.91)),
+    linear-gradient(rgba(31,8,17,.82), rgba(31,8,17,.93)),
     url("assets/images/shiva-parvathi.jpg") center top / cover fixed;
 
   opacity: .9;
@@ -621,6 +632,7 @@ button {
   position: absolute;
   inset: 0;
   z-index: -1;
+  pointer-events: none;
 
   background:
     radial-gradient(ellipse at 50% 12%, rgba(133,82,44,.2), transparent 45%),
@@ -628,17 +640,19 @@ button {
 }
 
 .main-content {
-  width: min(100% - 30px, 1120px);
+  position: relative;
+
+  width: min(calc(100% - 40px), 1120px);
   margin: 0 auto;
-  padding: 65px 0 35px;
+  padding: 60px 0 40px;
 }
 
-/* ================================================
-   09. MURUGAN BANNER
-================================================ */
+/* =====================================================
+   08. MURUGAN BANNER
+===================================================== */
 
 .murugan-banner {
-  width: min(100% - 30px, 650px);
+  width: min(100%, 650px);
   margin: 0 auto 45px;
   padding: 22px 18px;
 
@@ -650,10 +664,10 @@ button {
     rgba(22,7,13,.2)
   );
 
-  border: 1px solid rgba(216,180,106,.65);
-  border-radius: 18px;
+  border: 1px solid var(--gold-border);
+  border-radius: 16px;
 
-  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+  box-shadow: var(--soft-shadow);
 }
 
 .murugan-image {
@@ -672,17 +686,17 @@ button {
 .murugan-blessing {
   margin: 18px 0 0;
 
-  color: #F2D9A0;
+  color: var(--light-gold);
   font-family: var(--tamil-font);
-  font-size: 1.5rem;
+  font-size: 23px;
   font-weight: 700;
 
   text-shadow: 0 2px 8px rgba(0,0,0,.6);
 }
 
-/* ================================================
-   10. MAIN HEADER
-================================================ */
+/* =====================================================
+   09. MAIN HEADER
+===================================================== */
 
 .main-header,
 .couple-section,
@@ -704,7 +718,7 @@ button {
 
 .header-blessing {
   color: var(--light-gold);
-  font-size: 1rem;
+  font-size: 16px;
 }
 
 .header-ornament,
@@ -713,7 +727,7 @@ button {
   margin: 12px auto;
 
   color: var(--gold);
-  font-size: 1.4rem;
+  font-size: 23px;
 }
 
 .main-header h1 {
@@ -721,7 +735,7 @@ button {
 
   color: var(--light-gold);
   font-family: var(--display-font);
-  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-size: clamp(30px, 5vw, 55px);
   font-weight: 500;
   letter-spacing: .08em;
 }
@@ -730,27 +744,27 @@ button {
   margin: 8px 0;
 
   color: var(--muted-cream);
-  font-size: 1.1rem;
+  font-size: 18px;
   font-weight: 400;
 }
 
-/* ================================================
-   11. COUPLE SECTION
-================================================ */
+/* =====================================================
+   10. COUPLE SECTION
+===================================================== */
 
 .couple-section {
-  padding: 55px 10px 25px;
+  padding: 55px 10px 30px;
 }
 
 .invitation-line {
   color: var(--muted-cream);
-  font-size: 1.1rem;
+  font-size: 18px;
   font-style: italic;
 }
 
 .invitation-tamil {
   color: var(--light-gold);
-  font-size: .95rem;
+  font-size: 16px;
 }
 
 .couple-names {
@@ -768,7 +782,7 @@ button {
 
   color: var(--light-gold);
   font-family: "Great Vibes", cursive;
-  font-size: clamp(3.5rem, 9vw, 6.5rem);
+  font-size: clamp(55px, 9vw, 105px);
   font-weight: 400;
 
   text-shadow: 0 4px 25px rgba(0,0,0,.5);
@@ -777,12 +791,12 @@ button {
 .couple-and {
   color: var(--gold);
   font-family: var(--display-font);
-  font-size: 2rem;
+  font-size: 32px;
 }
 
 .couple-tamil {
   color: var(--muted-cream);
-  font-size: 1.1rem;
+  font-size: 18px;
 }
 
 /* Wedding date */
@@ -796,37 +810,37 @@ button {
   margin: 25px auto 8px;
   padding: 12px 28px;
 
-  border-top: 1px solid rgba(216,180,106,.6);
-  border-bottom: 1px solid rgba(216,180,106,.6);
+  border-top: 1px solid var(--gold-border);
+  border-bottom: 1px solid var(--gold-border);
 
   color: var(--light-gold);
   font-family: var(--display-font);
 }
 
 .date-day {
-  font-size: 3rem;
+  font-size: 48px;
 }
 
 .date-month p {
   margin: 3px;
-  font-size: .85rem;
+  font-size: 14px;
   letter-spacing: .2em;
 }
 
 .date-tamil {
   color: var(--muted-cream);
-  font-size: .9rem;
+  font-size: 15px;
 }
 
-/* ================================================
-   12. COUPLE PORTRAIT
-================================================ */
+/* =====================================================
+   11. COUPLE PORTRAIT
+===================================================== */
 
 .couple-portrait-section {
   display: flex;
   justify-content: center;
-  padding: 25px 0 55px;
 
+  padding: 25px 0 55px;
   text-align: center;
 }
 
@@ -840,7 +854,7 @@ button {
   min-height: 190px;
   padding: 15px;
 
-  border: 1px solid rgba(216,180,106,.5);
+  border: 1px solid var(--gold-border);
 
   background: linear-gradient(
     135deg,
@@ -848,21 +862,20 @@ button {
     rgba(26,9,16,.8)
   );
 
-  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+  box-shadow: var(--soft-shadow);
   color: var(--muted-cream);
-  text-align: center;
 }
 
 .wedding-portrait-image {
   display: block;
 
-  width: min(100%, 420px);
+  width: 100%;
   max-height: 520px;
 
   object-fit: contain;
   margin: 0 auto 18px;
 
-  border-radius: 12px;
+  border-radius: 10px;
   box-shadow: 0 10px 30px rgba(0,0,0,.3);
 }
 
@@ -870,13 +883,13 @@ button {
   font-family: var(--tamil-font);
 }
 
-/* ================================================
-   13. SECTION HEADINGS
-================================================ */
+/* =====================================================
+   12. SECTION HEADINGS
+===================================================== */
 
 .events-section,
 .venue-section {
-  padding: 35px 0 55px;
+  padding: 40px 0 55px;
 }
 
 .section-heading {
@@ -885,7 +898,7 @@ button {
 
 .section-heading > span {
   color: var(--gold);
-  font-size: 1.1rem;
+  font-size: 18px;
 }
 
 .section-heading h2 {
@@ -893,14 +906,14 @@ button {
 
   color: var(--light-gold);
   font-family: var(--display-font);
-  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-size: clamp(24px, 4vw, 35px);
   font-weight: 500;
 }
 
 .section-heading p {
   margin: 7px 0;
   color: var(--muted-cream);
-  font-size: .95rem;
+  font-size: 16px;
 }
 
 .events-hint {
@@ -909,13 +922,13 @@ button {
   color: rgba(255,245,223,.7);
   text-align: center;
 
-  font-size: .85rem;
+  font-size: 14px;
   font-style: italic;
 }
 
-/* ================================================
-   14. EVENT FLIP CARDS
-================================================ */
+/* =====================================================
+   13. EVENT FLIP CARDS
+===================================================== */
 
 .event-grid {
   display: grid;
@@ -933,8 +946,7 @@ button {
   display: block;
 
   width: 100%;
-  height: 430px;
-  min-height: 430px;
+  height: 440px;
 
   padding: 0;
   overflow: visible;
@@ -942,21 +954,19 @@ button {
   border: 0;
   border-radius: 14px;
 
-  background: transparent;
   color: var(--cream);
+  background: transparent;
 
   cursor: pointer;
-  perspective: 1200px;
+  perspective: 1400px;
   text-align: center;
 }
 
 .event-card-inner {
   position: relative;
-  display: block;
 
   width: 100%;
   height: 100%;
-  min-height: 430px;
 
   transform-style: preserve-3d;
   transition: transform .85s cubic-bezier(.2,.7,.2,1);
@@ -974,9 +984,8 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
 
-  padding: 24px 22px;
+  padding: 25px 20px;
   overflow: hidden;
 
   border: 1.5px solid rgba(216,180,106,.9);
@@ -985,7 +994,7 @@ button {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 
-  box-shadow: 0 12px 32px rgba(0,0,0,.3);
+  box-shadow: 0 12px 32px rgba(0,0,0,.35);
 }
 
 .event-card-front::before,
@@ -999,22 +1008,26 @@ button {
 
   pointer-events: none;
 }
-/* Card front — FULL IMAGE / LOGO VISIBILITY */
+
+/* Front image */
 
 .event-card-front {
+  justify-content: flex-end;
+
   background-color: #210b14;
 
   background-image:
     linear-gradient(
       180deg,
-      rgba(27,8,15,.12),
-      rgba(27,8,15,.65)
+      rgba(27,8,15,.08) 15%,
+      rgba(27,8,15,.2) 45%,
+      rgba(27,8,15,.88) 100%
     ),
     var(--event-image);
 
   background-position: center, center;
   background-size: cover;
-  background-repeat: no-repeat, no-repeat;
+  background-repeat: no-repeat;
 }
 
 .event-card-front h3,
@@ -1027,7 +1040,7 @@ button {
 
 .event-card-front .event-icon {
   margin-bottom: 12px;
-  font-size: 2rem;
+  font-size: 35px;
 }
 
 .event-card-front h3 {
@@ -1035,9 +1048,10 @@ button {
 
   color: var(--light-gold);
   font-family: var(--display-font);
-  font-size: 1.5rem;
+  font-size: 23px;
   font-weight: 500;
   line-height: 1.5;
+  text-shadow: 0 2px 8px rgba(0,0,0,.7);
 }
 
 .event-card-front p {
@@ -1045,23 +1059,23 @@ button {
 
   color: var(--cream);
   font-family: var(--tamil-font);
-  font-size: 1rem;
+  font-size: 16px;
   line-height: 1.7;
 }
 
 .event-card-front small {
   color: var(--light-gold);
-  font-size: .85rem;
+  font-size: 12px;
   letter-spacing: .1em;
 }
 
-/* Card back */
+/* Back details */
 
 .event-card-back {
   transform: rotateY(180deg);
 
   justify-content: flex-start;
-  gap: 10px;
+  gap: 9px;
 
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -1079,9 +1093,11 @@ button {
 }
 
 .back-ornament {
+  flex-shrink: 0;
   margin-bottom: 2px;
+
   color: var(--gold);
-  font-size: 1rem;
+  font-size: 17px;
 }
 
 .event-card-back h3 {
@@ -1089,14 +1105,14 @@ button {
 
   color: var(--light-gold);
   font-family: var(--display-font);
-  font-size: 1.2rem;
+  font-size: 19px;
   font-weight: 500;
   line-height: 1.5;
 }
 
 .event-card-back p {
   margin: 2px 0;
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 .back-tamil,
@@ -1108,38 +1124,40 @@ button {
 
 .back-tamil {
   color: var(--light-gold);
-  font-size: 1rem;
+  font-size: 15px;
 }
 
 .back-date,
 .back-time {
   color: var(--cream);
-  font-size: .95rem;
+  font-size: 15px;
 }
 
 .back-tamil-date,
 .back-tamil-time {
   color: var(--muted-cream);
-  font-size: .9rem;
+  font-size: 13px;
 }
 
 .back-description,
 .back-tamil-description {
   color: var(--muted-cream);
-  font-size: .88rem;
+  font-size: 13px;
   line-height: 1.7;
 }
 
 .back-venue {
+  flex-shrink: 0;
   margin-top: 5px !important;
+
   color: var(--light-gold);
-  font-size: .95rem;
+  font-size: 14px;
 }
 
 .back-pending {
   color: var(--muted-cream);
   font-family: var(--tamil-font);
-  font-size: .9rem;
+  font-size: 13px;
 }
 
 .back-map {
@@ -1147,6 +1165,7 @@ button {
   align-items: center;
   justify-content: center;
 
+  flex-shrink: 0;
   margin-top: 8px;
   padding: 10px 16px;
 
@@ -1154,10 +1173,9 @@ button {
 
   color: var(--light-gold);
   font-family: var(--display-font);
-  font-size: .8rem;
+  font-size: 12px;
 
   text-decoration: none;
-
   transition: background .2s ease, color .2s ease;
 }
 
@@ -1167,21 +1185,23 @@ button {
 }
 
 .back-hint {
-  color: var(--gold);
-  font-size: .7rem;
+  flex-shrink: 0;
   margin-top: 5px;
+
+  color: var(--gold);
+  font-size: 11px;
 }
 
-/* ================================================
-   15. VENUE
-================================================ */
+/* =====================================================
+   14. VENUE
+===================================================== */
 
 .venue-card {
   width: min(100%, 600px);
   margin: 0 auto;
-  padding: 35px 22px;
+  padding: 38px 25px;
 
-  border: 1px solid rgba(216,180,106,.65);
+  border: 1px solid var(--gold-border);
 
   background: linear-gradient(
     145deg,
@@ -1189,13 +1209,13 @@ button {
     rgba(30,9,17,.9)
   );
 
-  box-shadow: 0 15px 40px rgba(0,0,0,.25);
+  box-shadow: var(--soft-shadow);
   text-align: center;
 }
 
 .venue-icon {
   color: var(--gold);
-  font-size: 2rem;
+  font-size: 34px;
 }
 
 .venue-card h2 {
@@ -1203,39 +1223,41 @@ button {
 
   color: var(--light-gold);
   font-family: var(--display-font);
-  font-size: 1.5rem;
+  font-size: 25px;
   font-weight: 500;
 }
 
 .venue-card > p {
   margin: 7px 0;
   color: var(--muted-cream);
+  line-height: 1.8;
 }
 
 .map-button {
   margin-top: 22px;
 }
 
-/* ================================================
-   16. FOOTER
-================================================ */
+/* =====================================================
+   15. FOOTER
+===================================================== */
 
 .invitation-footer {
-  padding: 35px 10px 25px;
+  padding: 38px 10px 28px;
   border-top: 1px solid rgba(216,180,106,.25);
 }
 
 .invitation-footer h2 {
   color: var(--light-gold);
   font-family: var(--display-font);
-  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-size: clamp(21px, 4vw, 30px);
   font-weight: 500;
 }
 
 .invitation-footer h3 {
   color: var(--muted-cream);
-  font-size: .95rem;
+  font-size: 15px;
   font-weight: 400;
+  line-height: 1.9;
 }
 
 .invitation-footer > p {
@@ -1253,744 +1275,15 @@ button {
   letter-spacing: .15em;
 }
 
-/* ================================================
-   17. TABLET RESPONSIVE
-================================================ */
+/* =====================================================
+   16. TABLET RESPONSIVE
+===================================================== */
 
 @media screen and (min-width: 701px) and (max-width: 1100px) {
 
-  .main-content {
-    width: min(100% - 40px, 950px);
-  }
-
-  .event-grid {
-    gap: 20px;
-  }
-}
-
-/* ================================================
-   20. MOBILE — VINAYAGAR SCREEN
-================================================ */
-
-@media screen and (max-width: 700px) {
-
-  .welcome-content {
-    width: 94%;
-    padding: 35px 12px;
-  }
-
-  .welcome-decoration {
-    top: 4%;
-    font-size: 1rem;
-    letter-spacing: .8rem;
-  }
-
-  .vinayagar-container {
-    height: clamp(170px, 27vh, 250px);
-    margin: 10px auto 15px;
-  }
-
-  .vinayagar-image {
-    max-width: min(70vw, 240px);
-  }
-
-  .vinayagar-screen .tamil-blessing {
-    font-size: 1.35rem;
-  }
-
-  .vinayagar-screen .welcome-title {
-    font-size: clamp(1.8rem, 7vw, 2.6rem);
-  }
-
-  .vinayagar-screen .welcome-subtitle {
-    font-size: 1.1rem;
-  }
-
-  .welcome-description {
-    font-size: 1rem;
-    line-height: 1.8;
-  }
-
-  .invitation-button {
-    min-width: 225px;
-    padding: 14px 28px;
-    font-size: 1rem;
-  }
-
-  .vinayagar-screen .welcome-footer {
-    bottom: 15px;
-    font-size: .95rem;
-  }
-}
-
-/* ================================================
-   21. MOBILE — MAIN INVITATION
-================================================ */
-
-@media screen and (max-width: 700px) {
-
-  .divine-background-image {
-    background-attachment: scroll;
-    background-position: center top;
-  }
-
-  .main-content {
-    width: calc(100% - 24px);
-    padding: 35px 0 25px;
-  }
-
-  .murugan-banner {
-    width: 100%;
-    margin-bottom: 35px;
-    padding: 18px 12px;
-  }
-
-  .murugan-image {
-    max-width: min(85%, 300px);
-    max-height: 330px;
-  }
-
-  .murugan-blessing {
-    font-size: 1.25rem;
-  }
-
-  .main-header h1 {
-    font-size: clamp(1.8rem, 7vw, 2.5rem);
-  }
-
-  .main-header h2 {
-    font-size: 1rem;
-  }
-
-  .couple-section {
-    padding: 35px 5px 20px;
-  }
-
-  .invitation-line {
-    font-size: 1rem;
-  }
-
-  .couple-names {
-    gap: 8px;
-    margin: 20px 0 5px;
-  }
-
-  .couple-names h2 {
-    font-size: clamp(3rem, 12vw, 4.5rem);
-  }
-
-  .couple-and {
-    font-size: 1.5rem;
-  }
-
-  .couple-tamil {
-    font-size: 1rem;
-  }
-
-  .wedding-date {
-    gap: 10px;
-    padding: 10px 20px;
-  }
-
-  .date-day {
-    font-size: 2.5rem;
-  }
-
-  .date-month p {
-    font-size: .75rem;
-  }
-
-  .date-tamil {
-    font-size: .8rem;
-  }
-
-  .couple-portrait-section {
-    padding: 20px 0 40px;
-  }
-
-  .portrait-placeholder {
-    width: 95%;
-    padding: 12px;
-  }
-
-  .wedding-portrait-image {
-    width: 100%;
-    max-height: 430px;
-  }
-}
-
-/* ================================================
-   22. MOBILE — EVENT CARDS
-================================================ */
-
-@media screen and (max-width: 700px) {
-
-  .events-section,
-  .venue-section {
-    padding: 25px 0 40px;
-  }
-
-  .section-heading h2 {
-    font-size: 1.5rem;
-  }
-
-  .section-heading p {
-    font-size: .85rem;
-  }
-
-  .events-hint {
-    font-size: .78rem;
-  }
-
-  .event-grid {
-  grid-template-columns: 1fr;
-  width: 100%;
-  max-width: 420px;
-  margin: 0 auto;
-  gap: 22px;
-}
-  .event-card {
-    height: 380px;
-    min-height: 380px;
-  }
-
-  .event-card-inner {
-    height: 100%;
-    min-height: 380px;
-  }
-
-  .event-card-front,
-  .event-card-back {
-    padding: 18px 12px;
-    border-radius: 12px;
-  }
-
-  .event-card-front h3 {
-    font-size: 1.05rem;
-    line-height: 1.4;
-  }
-
-  .event-card-front p {
-    font-size: .8rem;
-  }
-
-  .event-card-front small {
-    font-size: .65rem;
-    letter-spacing: .06em;
-  }
-
-  .event-card-front .event-icon {
-    font-size: 1.7rem;
-  }
-
-  .event-card-back {
-    gap: 7px;
-  }
-
-  .event-card-back h3 {
-    font-size: .95rem;
-  }
-
-  .event-card-back p {
-    line-height: 1.5;
-  }
-
-  .back-tamil {
-    font-size: .76rem;
-  }
-
-  .back-date,
-  .back-time {
-    font-size: .73rem;
-  }
-
-  .back-tamil-date,
-  .back-tamil-time {
-    font-size: .68rem;
-  }
-
-  .back-description,
-  .back-tamil-description {
-    font-size: .68rem;
-    line-height: 1.55;
-  }
-
-  .back-venue {
-    font-size: .72rem;
-  }
-
-  .back-pending {
-    font-size: .68rem;
-  }
-
-  .back-map {
-    font-size: .65rem;
-    padding: 8px 10px;
-  }
-}
-
-/* Very small phones — single-column event cards */
-
-@media screen and (max-width: 380px) {
-
-  .event-grid {
-    grid-template-columns: 1fr;
-    max-width: 320px;
-    gap: 18px;
-  }
-
-  .event-card {
-    height: 360px;
-    min-height: 360px;
-  }
-
-  .event-card-inner {
-    min-height: 360px;
-  }
-
-  .event-card-front,
-  .event-card-back {
-    padding: 20px 16px;
-  }
-
-  .event-card-front h3 {
-    font-size: 1.2rem;
-  }
-
-  .event-card-back h3 {
-    font-size: 1.05rem;
-  }
-}
-
-/* ================================================
-   23. MOBILE — VENUE & FOOTER
-================================================ */
-
-@media screen and (max-width: 700px) {
-
-  .venue-card {
-    padding: 28px 15px;
-  }
-
-  .venue-card h2 {
-    font-size: 1.25rem;
-  }
-
-  .venue-card > p {
-    font-size: .9rem;
-  }
-
-  .map-button {
-    font-size: .75rem;
-    padding: 12px 18px;
-  }
-
-  .invitation-footer {
-    padding: 30px 8px 22px;
-  }
-
-  .invitation-footer h2 {
-    font-size: 1.35rem;
-  }
-
-  .invitation-footer h3 {
-    font-size: .82rem;
-    line-height: 1.8;
-  }
-
-  .footer-names {
-    font-size: .9rem;
-  }
-}
-
-/* ================================================
-   24. REDUCED MOTION
-================================================ */
-
-@media (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-}
-
-
-/* WELCOME SCREEN - TAMIL BLESSING COLOR FIX */
-
-.top-blessing,
-.bottom-blessing {
-  color: #4A202B !important;
-  text-shadow: none !important;
-}
-
-
-.eyebrow {
-  color: #4A202B !important;
-  opacity: 1 !important;
-  font-weight: 600;
-  text-shadow: none !important;
-}
-
-/* FINAL MOBILE RESPONSIVE FIX */
-
-@media screen and (max-width: 700px) {
-
-  html {
-    -webkit-text-size-adjust: 100%;
-  }
-
-  .event-grid {
-    grid-template-columns: 1fr;
-    width: 100%;
-    max-width: 420px;
-    margin: 0 auto;
-    gap: 22px;
-  }
-
-  .event-card {
-    width: 100%;
-    height: 440px;
-    min-height: 440px;
-  }
-
-  .event-card-inner {
-    height: 100%;
-    min-height: 440px;
-  }
-
-  .event-card-front,
-  .event-card-back {
-    padding: 25px 22px;
-  }
-
-  .event-card-front h3 {
-    font-size: 1.4rem;
-  }
-
-  .event-card-front p {
-    font-size: 1rem;
-  }
-
-  .event-card-back h3 {
-    font-size: 1.2rem;
-  }
-
-  .back-tamil {
-    font-size: .95rem;
-  }
-
-  .back-date,
-  .back-time {
-    font-size: .9rem;
-  }
-
-  .back-tamil-date,
-  .back-tamil-time {
-    font-size: .88rem;
-  }
-
-  .back-description,
-  .back-tamil-description {
-    font-size: .85rem;
-    line-height: 1.7;
-  }
-
-  .back-venue {
-    font-size: .9rem;
-  }
-
-  .back-map {
-    font-size: .8rem;
-    padding: 10px 16px;
-  }
-
-  .main-content {
-    width: calc(100% - 28px);
-  }
-}
-
-/* ==========================================
-   VINAYAGAR WELCOME — DESKTOP & MOBILE FIX
-   ========================================== */
-
-.vinayagar-screen {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  overflow-x: hidden;
-  overflow-y: auto;
-  padding: clamp(270px, 37vh, 340px) 20px 45px;
-
-  background:
-    radial-gradient(ellipse at 50% 45%,
-      rgba(112, 43, 57, .42),
-      transparent 65%),
-    linear-gradient(145deg, #19070e, #481625 55%, #1b080f);
-}
-
-/* Top decorative frame */
-
-.vinayagar-screen .welcome-frame-layer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: clamp(240px, 35vh, 310px);
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  overflow: hidden;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.vinayagar-screen .welcome-frame {
-  display: block;
-  width: auto;
-  height: 100%;
-  max-width: min(48vw, 520px);
-  object-fit: contain;
-  object-position: top center;
-}
-
-/* Decorative ornament */
-
-.vinayagar-screen .welcome-decoration {
-  position: absolute;
-  top: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
-  color: #cda45e;
-  font-size: 18px;
-  letter-spacing: 12px;
-  white-space: nowrap;
-}
-
-/* Main content */
-
-.vinayagar-screen .welcome-content {
-  position: relative;
-  z-index: 3;
-  width: min(90%, 620px);
-  max-width: 620px;
-  padding: 0 20px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-/* Tamil blessing */
-
-.vinayagar-screen .tamil-blessing {
-  margin: 0 0 8px;
-  color: #f2d9a8;
-  font-family: var(--tamil-font);
-  font-size: clamp(17px, 1.5vw, 22px);
-  font-weight: 700;
-  line-height: 1.8;
-  text-shadow: 0 2px 8px rgba(0,0,0,.5);
-}
-
-/* Vinayagar image */
-
-.vinayagar-screen .vinayagar-container {
-  display: grid;
-  place-items: center;
-  height: clamp(125px, 19vh, 175px);
-  margin: 8px auto 10px;
-}
-
-.vinayagar-screen .vinayagar-image {
-  display: block;
-  width: auto;
-  height: 100%;
-  max-width: 220px;
-  object-fit: contain;
-  filter: drop-shadow(0 8px 15px rgba(0,0,0,.4));
-}
-
-/* English heading */
-
-.vinayagar-screen .welcome-title {
-  margin: 8px 0;
-  color: #f0c5d2;
-  font-family: var(--display-font);
-  font-size: clamp(28px, 3.1vw, 40px);
-  font-weight: 600;
-  line-height: 1.3;
-  text-shadow: 0 3px 12px rgba(0,0,0,.4);
-}
-
-/* Tamil subtitle */
-
-.vinayagar-screen .welcome-subtitle {
-  margin: 8px 0;
-  color: #f1c5d0;
-  font-family: var(--tamil-font);
-  font-size: clamp(17px, 1.6vw, 22px);
-  font-weight: 600;
-  line-height: 1.8;
-}
-
-/* Divider */
-
-.vinayagar-screen .ornament-divider {
-  margin: 10px auto;
-  color: #e0b96e;
-}
-
-/* Description */
-
-.vinayagar-screen .welcome-description {
-  max-width: 430px;
-  margin: 12px auto 18px;
-  color: #e9d6c5;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.8;
-  text-shadow: 0 2px 5px rgba(0,0,0,.5);
-}
-
-/* Invitation button */
-
-.vinayagar-screen .invitation-button {
-  position: relative;
-  min-width: 235px;
-  min-height: 54px;
-  padding: 12px 35px;
-  border-radius: 5px;
-  background: linear-gradient(135deg, #a84e6a, #70283f);
-  border: 1px solid #e5b6a9;
-  color: #fff5ea;
-  box-shadow: 0 7px 22px rgba(0,0,0,.3);
-  font-size: 13px;
-}
-
-.vinayagar-screen .button-tamil {
-  font-family: var(--tamil-font);
-  font-size: 12px;
-}
-
-.vinayagar-screen .invitation-button b {
-  right: 14px;
-  color: #f5d99d;
-}
-
-/* Footer */
-
-.vinayagar-screen .welcome-footer {
-  position: relative;
-  bottom: auto;
-  margin: 20px auto 0;
-  color: #eac6cf;
-  font-family: var(--tamil-font);
-  font-size: 15px;
-  text-align: center;
-}
-
-/* ==========================================
-   MOBILE
-   ========================================== */
-
-@media (max-width: 700px) {
-
-  .vinayagar-screen {
-    min-height: 100svh;
-    padding: 230px 12px 35px;
-  }
-
-  .vinayagar-screen .welcome-frame-layer {
-    height: 215px;
-  }
-
-  .vinayagar-screen .welcome-frame {
-    width: auto;
-    max-width: 85vw;
-    height: 100%;
-  }
-
-  .vinayagar-screen .welcome-decoration {
-    top: 10px;
-    font-size: 14px;
-    letter-spacing: 8px;
-  }
-
-  .vinayagar-screen .welcome-content {
-    width: 100%;
-    padding: 0 8px;
-  }
-
-  .vinayagar-screen .tamil-blessing {
-    font-size: clamp(14px, 4vw, 17px);
-  }
-
-  .vinayagar-screen .vinayagar-container {
-    height: clamp(145px, 24vh, 195px);
-    margin: 8px auto 12px;
-  }
-
-  .vinayagar-screen .vinayagar-image {
-    max-width: 190px;
-  }
-
-  .vinayagar-screen .welcome-title {
-    font-size: clamp(23px, 7vw, 30px);
-  }
-
-  .vinayagar-screen .welcome-subtitle {
-    font-size: clamp(14px, 4vw, 17px);
-  }
-
-  .vinayagar-screen .welcome-description {
-    font-size: 13px;
-    line-height: 1.8;
-    margin: 12px auto 18px;
-  }
-
-  .vinayagar-screen .invitation-button {
-    min-width: 215px;
-    padding: 12px 28px;
-  }
-
-  .vinayagar-screen .welcome-footer {
-    font-size: 13px;
-    margin-top: 18px;
-  }
-}
-
-/* Short desktop screens */
-
-@media (min-width: 701px) and (max-height: 750px) {
-  .vinayagar-screen {
-    padding-top: 250px;
-  }
-
-  .vinayagar-screen .welcome-frame-layer {
-    height: 235px;
-  }
-
-  .vinayagar-screen .vinayagar-container {
-    height: 115px;
-  }
-}
-
-
-/* TABLET */
-@media screen and (min-width: 701px) and (max-width: 1100px) {
   #coupleWelcomeScreen .welcome-frame {
-    height: 92svh;
-    max-width: 56vw;
+    max-width: 60vw;
+    height: 94svh;
   }
 
   #coupleWelcomeScreen .divine-cutout {
@@ -2000,20 +1293,34 @@ button {
   }
 
   #coupleWelcomeScreen .temple-welcome-content {
-    width: 48vw;
+    width: 46vw;
   }
 
   #coupleWelcomeScreen .temple-welcome-content h1 {
-    font-size: clamp(38px, 5vw, 58px);
+    font-size: clamp(32px, 4.5vw, 52px);
   }
 
   #coupleWelcomeScreen .welcome-date {
-    font-size: clamp(25px, 3.5vw, 36px);
+    font-size: clamp(25px, 3vw, 35px);
+  }
+
+  .main-content {
+    width: min(calc(100% - 40px), 950px);
+  }
+
+  .event-grid {
+    gap: 20px;
   }
 }
 
-/* MOBILE */
+/* =====================================================
+   17. MOBILE RESPONSIVE — ALL SCREENS
+===================================================== */
+
 @media screen and (max-width: 700px) {
+
+  /* FIRST SCREEN */
+
   #coupleWelcomeScreen {
     width: 100%;
     height: 100svh;
@@ -2025,16 +1332,15 @@ button {
     height: auto;
     max-width: 94vw;
     max-height: 84svh;
+
     object-fit: contain;
   }
 
   #coupleWelcomeScreen .divine-cutout {
-    width: clamp(112px, 37vw, 170px);
+    width: clamp(105px, 36vw, 170px);
     height: auto;
     max-height: 48svh;
     bottom: 0;
-    object-fit: contain;
-    object-position: center bottom;
   }
 
   #coupleWelcomeScreen .shiva-cutout {
@@ -2048,13 +1354,15 @@ button {
   #coupleWelcomeScreen .temple-welcome-content {
     top: 48%;
     left: 50%;
-    transform: translate(-50%, -50%);
+
     width: min(78vw, 340px);
     max-width: 340px;
+
     max-height: 80svh;
     padding: 7px 3px;
     gap: 2px;
-    overflow: visible;
+
+    transform: translate(-50%, -50%);
   }
 
   #coupleWelcomeScreen .top-blessing,
@@ -2114,10 +1422,306 @@ button {
     margin: 5px 0;
     font-size: 14px;
   }
+
+  /* SECOND SCREEN */
+
+  .vinayagar-screen {
+    min-height: 100svh;
+    padding: 35px 12px;
+  }
+
+  .vinayagar-screen .welcome-frame {
+    max-width: 90vw;
+    max-height: 90svh;
+  }
+
+  .vinayagar-screen .welcome-decoration {
+    top: 13px;
+    font-size: 14px;
+    letter-spacing: 8px;
+  }
+
+  .vinayagar-screen .welcome-content {
+    width: 100%;
+    padding: 25px 8px;
+  }
+
+  .vinayagar-screen .tamil-blessing {
+    font-size: clamp(15px, 4vw, 18px);
+  }
+
+  .vinayagar-screen .vinayagar-container {
+    height: clamp(175px, 27vh, 230px);
+    margin: 10px auto 15px;
+  }
+
+  .vinayagar-screen .vinayagar-image {
+    max-width: min(70vw, 210px);
+  }
+
+  .vinayagar-screen .welcome-title {
+    font-size: clamp(23px, 7vw, 32px);
+  }
+
+  .vinayagar-screen .welcome-subtitle {
+    font-size: clamp(14px, 4vw, 18px);
+  }
+
+  .vinayagar-screen .welcome-description {
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 12px auto 20px;
+  }
+
+  .vinayagar-screen .invitation-button {
+    min-width: 220px;
+    min-height: 58px;
+    padding: 12px 30px;
+    font-size: 14px;
+  }
+
+  .vinayagar-screen .button-tamil {
+    font-size: 12px;
+  }
+
+  .vinayagar-screen .welcome-footer {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  /* MAIN SCREEN */
+
+  .divine-background-image {
+    background-attachment: scroll;
+    background-position: center top;
+  }
+
+  .main-content {
+    width: calc(100% - 24px);
+    padding: 35px 0 25px;
+  }
+
+  .murugan-banner {
+    width: 100%;
+    margin-bottom: 35px;
+    padding: 18px 12px;
+  }
+
+  .murugan-image {
+    max-width: min(85%, 300px);
+    max-height: 330px;
+  }
+
+  .murugan-blessing {
+    font-size: 20px;
+  }
+
+  .main-header h1 {
+    font-size: clamp(25px, 7vw, 34px);
+  }
+
+  .main-header h2 {
+    font-size: 16px;
+  }
+
+  .couple-section {
+    padding: 35px 5px 20px;
+  }
+
+  .invitation-line {
+    font-size: 16px;
+  }
+
+  .couple-names {
+    gap: 8px;
+    margin: 20px 0 5px;
+  }
+
+  .couple-names h2 {
+    font-size: clamp(45px, 12vw, 68px);
+  }
+
+  .couple-and {
+    font-size: 24px;
+  }
+
+  .couple-tamil {
+    font-size: 16px;
+  }
+
+  .wedding-date {
+    gap: 10px;
+    padding: 10px 20px;
+  }
+
+  .date-day {
+    font-size: 40px;
+  }
+
+  .date-month p {
+    font-size: 12px;
+  }
+
+  .date-tamil {
+    font-size: 13px;
+  }
+
+  .couple-portrait-section {
+    padding: 20px 0 40px;
+  }
+
+  .portrait-placeholder {
+    width: 95%;
+    padding: 12px;
+  }
+
+  .wedding-portrait-image {
+    width: 100%;
+    max-height: 430px;
+  }
+
+  /* EVENTS */
+
+  .events-section,
+  .venue-section {
+    padding: 25px 0 40px;
+  }
+
+  .section-heading h2 {
+    font-size: 24px;
+  }
+
+  .section-heading p {
+    font-size: 14px;
+  }
+
+  .events-hint {
+    font-size: 13px;
+  }
+
+  .event-grid {
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    gap: 22px;
+  }
+
+  .event-card {
+    width: 100%;
+    height: 440px;
+  }
+
+  .event-card-front,
+  .event-card-back {
+    padding: 22px 18px;
+    border-radius: 12px;
+  }
+
+  .event-card-front h3 {
+    font-size: 22px;
+  }
+
+  .event-card-front p {
+    font-size: 15px;
+  }
+
+  .event-card-front small {
+    font-size: 11px;
+  }
+
+  .event-card-front .event-icon {
+    font-size: 30px;
+  }
+
+  .event-card-back {
+    gap: 8px;
+  }
+
+  .event-card-back h3 {
+    font-size: 18px;
+  }
+
+  .event-card-back p {
+    line-height: 1.55;
+  }
+
+  .back-tamil {
+    font-size: 14px;
+  }
+
+  .back-date,
+  .back-time {
+    font-size: 14px;
+  }
+
+  .back-tamil-date,
+  .back-tamil-time {
+    font-size: 12px;
+  }
+
+  .back-description,
+  .back-tamil-description {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .back-venue {
+    font-size: 13px;
+  }
+
+  .back-pending {
+    font-size: 12px;
+  }
+
+  .back-map {
+    font-size: 11px;
+    padding: 9px 13px;
+  }
+
+  /* VENUE & FOOTER */
+
+  .venue-card {
+    padding: 28px 15px;
+  }
+
+  .venue-card h2 {
+    font-size: 21px;
+  }
+
+  .venue-card > p {
+    font-size: 14px;
+  }
+
+  .map-button {
+    font-size: 12px;
+    padding: 12px 18px;
+  }
+
+  .invitation-footer {
+    padding: 30px 8px 22px;
+  }
+
+  .invitation-footer h2 {
+    font-size: 22px;
+  }
+
+  .invitation-footer h3 {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .footer-names {
+    font-size: 13px;
+  }
 }
 
-/* VERY SMALL PHONES */
-@media screen and (max-width: 360px) {
+/* =====================================================
+   18. VERY SMALL PHONES
+===================================================== */
+
+@media screen and (max-width: 380px) {
+
   #coupleWelcomeScreen .temple-welcome-content {
     width: 82vw;
     top: 47%;
@@ -2134,10 +1738,32 @@ button {
   #coupleWelcomeScreen .divine-cutout {
     width: 35vw;
   }
+
+  .vinayagar-screen .welcome-content {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .vinayagar-screen .vinayagar-container {
+    height: 175px;
+  }
+
+  .event-card {
+    height: 450px;
+  }
+
+  .event-card-front,
+  .event-card-back {
+    padding: 18px 14px;
+  }
 }
 
-/* MOBILE LANDSCAPE */
+/* =====================================================
+   19. MOBILE LANDSCAPE
+===================================================== */
+
 @media screen and (max-width: 900px) and (max-height: 500px) {
+
   #coupleWelcomeScreen .welcome-frame {
     height: 90svh;
     width: auto;
@@ -2173,5 +1799,30 @@ button {
     min-height: 34px;
     padding: 6px 16px;
     margin: 2px 0;
+  }
+
+  .vinayagar-screen {
+    padding-top: 25px;
+    padding-bottom: 25px;
+  }
+
+  .vinayagar-screen .vinayagar-container {
+    height: 145px;
+  }
+}
+
+/* =====================================================
+   20. REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
   }
 }
