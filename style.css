@@ -1,6 +1,6 @@
 
 /* ================================================
-   SAHARISH & BRINDHA
+   SABARISH & BRINDHA
    PREMIUM WEDDING INVITATION
    CLEAN RESPONSIVE STYLESHEET
 ================================================ */
@@ -1390,76 +1390,6 @@ button {
   }
 }
 
-  /* Blessings */
-
-  #coupleWelcomeScreen .top-blessing,
-  #coupleWelcomeScreen .bottom-blessing {
-    font-size: clamp(13px, 3.8vw, 16px);
-    line-height: 1.7;
-    white-space: normal;
-    margin: 5px 0;
-  }
-
-  /* Invitation heading */
-
-  #coupleWelcomeScreen .eyebrow {
-    font-size: clamp(10px, 3vw, 13px);
-    letter-spacing: .08em;
-    line-height: 1.5;
-    margin: 5px 0;
-  }
-
-  /* Names */
-
-  #coupleWelcomeScreen .temple-welcome-content h1 {
-    font-size: clamp(25px, 8vw, 34px);
-    line-height: 1.2;
-    letter-spacing: .035em;
-    white-space: nowrap;
-    margin: 5px 0;
-  }
-
-  /* WEDS */
-
-  #coupleWelcomeScreen .weds-text {
-    font-size: clamp(17px, 5vw, 21px);
-    letter-spacing: .35em;
-    margin: 5px 0;
-  }
-
-  /* Date */
-
-  #coupleWelcomeScreen .welcome-date {
-    font-size: clamp(19px, 6vw, 24px);
-    letter-spacing: .12em;
-    line-height: 1.4;
-    margin: 9px 0;
-  }
-
-  #coupleWelcomeScreen .welcome-date span {
-    padding: 0 4px;
-  }
-
-  /* Divider */
-
-  #coupleWelcomeScreen .ornament-divider {
-    margin: 5px auto;
-    gap: 8px;
-  }
-
-  /* Continue */
-
-  #coupleWelcomeScreen .gold-button {
-    min-width: 155px;
-    min-height: 48px;
-
-    padding: 11px 22px;
-    margin: 9px 0;
-
-    font-size: 16px;
-  }
-}
-
 /* ================================================
    19. SMALL MOBILE
 ================================================ */
@@ -1669,10 +1599,12 @@ button {
   }
 
   .event-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-
+  grid-template-columns: 1fr;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  gap: 22px;
+}
   .event-card {
     height: 380px;
     min-height: 380px;
@@ -1860,3 +1792,80 @@ button {
   text-shadow: none !important;
 }
 
+/* FINAL MOBILE RESPONSIVE FIX */
+
+@media screen and (max-width: 700px) {
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .event-grid {
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    gap: 22px;
+  }
+
+  .event-card {
+    width: 100%;
+    height: 440px;
+    min-height: 440px;
+  }
+
+  .event-card-inner {
+    height: 100%;
+    min-height: 440px;
+  }
+
+  .event-card-front,
+  .event-card-back {
+    padding: 25px 22px;
+  }
+
+  .event-card-front h3 {
+    font-size: 1.4rem;
+  }
+
+  .event-card-front p {
+    font-size: 1rem;
+  }
+
+  .event-card-back h3 {
+    font-size: 1.2rem;
+  }
+
+  .back-tamil {
+    font-size: .95rem;
+  }
+
+  .back-date,
+  .back-time {
+    font-size: .9rem;
+  }
+
+  .back-tamil-date,
+  .back-tamil-time {
+    font-size: .88rem;
+  }
+
+  .back-description,
+  .back-tamil-description {
+    font-size: .85rem;
+    line-height: 1.7;
+  }
+
+  .back-venue {
+    font-size: .9rem;
+  }
+
+  .back-map {
+    font-size: .8rem;
+    padding: 10px 16px;
+  }
+
+  .main-content {
+    width: calc(100% - 28px);
+  }
+}
