@@ -1,6 +1,6 @@
 
 /* =========================================
-   SAHARISH & BRINDHA WEDDING INVITATION
+   SABARISH & BRINDHA WEDDING INVITATION
    CLEAN PREMIUM INTERACTIONS
 ========================================= */
 
@@ -41,7 +41,7 @@ const eventData = {
     description:
       "Join us for a beautiful evening celebrating Saharish and Brindha.",
     tamilDescription:
-      "சஹரிஷ் மற்றும் பிருந்தாவின் திருமண வரவேற்பு விழாவில் குடும்பத்தினருடனும் நண்பர்களுடனும் கலந்து கொண்டு மணமக்களை வாழ்த்திட அன்புடன் அழைக்கிறோம்.",
+      "சபரீஷ் மற்றும் பிருந்தாவின் திருமண வரவேற்பு விழாவில் குடும்பத்தினருடனும் நண்பர்களுடனும் கலந்து கொண்டு மணமக்களை வாழ்த்திட அன்புடன் அழைக்கிறோம்.",
     venue: MAIN_VENUE,
     image: "reception.png",
     icon: "🪔"
@@ -274,7 +274,7 @@ function initializeWeddingWebsite() {
   showWeddingScreen(coupleWelcomeScreen);
 
   console.log(
-    "Saharish & Brindha Wedding Invitation Loaded ❤️"
+    "Sabarish & Brindha Wedding Invitation Loaded ❤️"
   );
 }
 
