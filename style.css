@@ -259,7 +259,7 @@ img {
 #coupleWelcomeScreen .eyebrow {
   margin: 5px 0 12px;
 
-  color: #C58F91;
+  color:  #8E3F50;
   font-family: var(--display-font);
   font-size: clamp(13px, 1.5vw, 19px);
   font-weight: 600;
