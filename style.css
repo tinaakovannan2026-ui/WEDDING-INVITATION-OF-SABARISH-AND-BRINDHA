@@ -272,7 +272,7 @@ img {
 #coupleWelcomeScreen .temple-welcome-content h1 {
   margin: 7px 0;
 
-  color: #f8e5b8;
+  color: #542033;
   font-family: var(--display-font);
   font-size: clamp(38px, 4.5vw, 62px);
   font-weight: 700;
@@ -287,7 +287,7 @@ img {
   display: block;
   margin: 5px 0;
 
-  color: #edc77e;
+  color:  #8b455b;
   font-family: var(--display-font);
   font-size: clamp(24px, 2.5vw, 34px);
   font-weight: 600;
@@ -298,7 +298,7 @@ img {
 #coupleWelcomeScreen .welcome-date {
   margin: 12px 0;
 
-  color: #f8e5b8;
+  color: #542033;
   font-family: var(--display-font);
   font-size: clamp(27px, 3.3vw, 43px);
   font-weight: 700;
