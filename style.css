@@ -2310,3 +2310,291 @@ button {
     height: 115px;
   }
 }
+
+/* =========================================
+   SCREEN 1 — FINAL RESPONSIVE FRAME FIX
+   Only #coupleWelcomeScreen is affected
+========================================= */
+
+/* DESKTOP */
+#coupleWelcomeScreen {
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  position: relative;
+}
+
+#coupleWelcomeScreen .welcome-frame-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 0;
+}
+
+#coupleWelcomeScreen .welcome-frame {
+  display: block;
+  width: auto;
+  height: 94svh;
+  max-width: 52vw;
+  object-fit: contain;
+  object-position: center;
+}
+
+#coupleWelcomeScreen .divine-cutout {
+  position: absolute;
+  bottom: 0;
+  width: clamp(220px, 29vw, 460px);
+  height: 86svh;
+  max-height: 86svh;
+  object-fit: contain;
+  object-position: center bottom;
+  z-index: 2;
+  pointer-events: none;
+}
+
+#coupleWelcomeScreen .shiva-cutout {
+  left: 1%;
+  right: auto;
+}
+
+#coupleWelcomeScreen .parvati-cutout {
+  right: 1%;
+  left: auto;
+}
+
+#coupleWelcomeScreen .temple-welcome-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, 42vw);
+  max-width: 560px;
+  padding: 16px 10px;
+  gap: 5px;
+  z-index: 4;
+  text-align: center;
+}
+
+#coupleWelcomeScreen .temple-welcome-content h1 {
+  font-size: clamp(42px, 4.2vw, 74px);
+  line-height: 1.12;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+
+#coupleWelcomeScreen .weds-text {
+  font-size: clamp(25px, 2.6vw, 40px);
+  margin: 5px 0;
+}
+
+#coupleWelcomeScreen .welcome-date {
+  font-size: clamp(26px, 2.8vw, 42px);
+  letter-spacing: .12em;
+  margin: 8px 0;
+}
+
+#coupleWelcomeScreen .top-blessing,
+#coupleWelcomeScreen .bottom-blessing {
+  font-size: clamp(17px, 1.7vw, 25px);
+  line-height: 1.6;
+}
+
+#coupleWelcomeScreen .eyebrow {
+  font-size: clamp(13px, 1.3vw, 18px);
+  letter-spacing: .1em;
+}
+
+/* TABLET */
+@media screen and (min-width: 701px) and (max-width: 1100px) {
+  #coupleWelcomeScreen .welcome-frame {
+    height: 92svh;
+    max-width: 56vw;
+  }
+
+  #coupleWelcomeScreen .divine-cutout {
+    width: 30vw;
+    height: 78svh;
+    max-height: 78svh;
+  }
+
+  #coupleWelcomeScreen .temple-welcome-content {
+    width: 48vw;
+  }
+
+  #coupleWelcomeScreen .temple-welcome-content h1 {
+    font-size: clamp(38px, 5vw, 58px);
+  }
+
+  #coupleWelcomeScreen .welcome-date {
+    font-size: clamp(25px, 3.5vw, 36px);
+  }
+}
+
+/* MOBILE */
+@media screen and (max-width: 700px) {
+  #coupleWelcomeScreen {
+    width: 100%;
+    height: 100svh;
+    min-height: 100svh;
+  }
+
+  #coupleWelcomeScreen .welcome-frame {
+    width: min(94vw, 440px);
+    height: auto;
+    max-width: 94vw;
+    max-height: 84svh;
+    object-fit: contain;
+  }
+
+  #coupleWelcomeScreen .divine-cutout {
+    width: clamp(112px, 37vw, 170px);
+    height: auto;
+    max-height: 48svh;
+    bottom: 0;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  #coupleWelcomeScreen .shiva-cutout {
+    left: -2vw;
+  }
+
+  #coupleWelcomeScreen .parvati-cutout {
+    right: -2vw;
+  }
+
+  #coupleWelcomeScreen .temple-welcome-content {
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(78vw, 340px);
+    max-width: 340px;
+    max-height: 80svh;
+    padding: 7px 3px;
+    gap: 2px;
+    overflow: visible;
+  }
+
+  #coupleWelcomeScreen .top-blessing,
+  #coupleWelcomeScreen .bottom-blessing {
+    font-size: clamp(11px, 3.2vw, 15px);
+    line-height: 1.55;
+    margin: 3px 0;
+  }
+
+  #coupleWelcomeScreen .eyebrow {
+    font-size: clamp(9px, 2.6vw, 12px);
+    letter-spacing: .055em;
+    line-height: 1.4;
+    margin: 3px 0;
+  }
+
+  #coupleWelcomeScreen .temple-welcome-content h1 {
+    font-size: clamp(20px, 6.2vw, 31px);
+    line-height: 1.15;
+    letter-spacing: .015em;
+    margin: 4px 0;
+    white-space: nowrap;
+  }
+
+  #coupleWelcomeScreen .weds-text {
+    font-size: clamp(16px, 4.5vw, 22px);
+    letter-spacing: .3em;
+    line-height: 1.25;
+    margin: 3px 0;
+  }
+
+  #coupleWelcomeScreen .welcome-date {
+    font-size: clamp(17px, 5.2vw, 24px);
+    letter-spacing: .07em;
+    line-height: 1.3;
+    margin: 5px 0;
+  }
+
+  #coupleWelcomeScreen .welcome-date span {
+    padding: 0 3px;
+  }
+
+  #coupleWelcomeScreen .ornament-divider {
+    margin: 4px auto;
+    gap: 7px;
+  }
+
+  #coupleWelcomeScreen .ornament-divider::before,
+  #coupleWelcomeScreen .ornament-divider::after {
+    width: 30px;
+  }
+
+  #coupleWelcomeScreen .gold-button {
+    min-width: 140px;
+    min-height: 42px;
+    padding: 9px 18px;
+    margin: 5px 0;
+    font-size: 14px;
+  }
+}
+
+/* VERY SMALL PHONES */
+@media screen and (max-width: 360px) {
+  #coupleWelcomeScreen .temple-welcome-content {
+    width: 82vw;
+    top: 47%;
+  }
+
+  #coupleWelcomeScreen .temple-welcome-content h1 {
+    font-size: 20px;
+  }
+
+  #coupleWelcomeScreen .welcome-date {
+    font-size: 17px;
+  }
+
+  #coupleWelcomeScreen .divine-cutout {
+    width: 35vw;
+  }
+}
+
+/* MOBILE LANDSCAPE */
+@media screen and (max-width: 900px) and (max-height: 500px) {
+  #coupleWelcomeScreen .welcome-frame {
+    height: 90svh;
+    width: auto;
+    max-width: 38vw;
+  }
+
+  #coupleWelcomeScreen .divine-cutout {
+    width: 22vw;
+    height: 86svh;
+    max-height: 86svh;
+  }
+
+  #coupleWelcomeScreen .temple-welcome-content {
+    width: 46vw;
+    top: 50%;
+    gap: 0;
+  }
+
+  #coupleWelcomeScreen .temple-welcome-content h1 {
+    font-size: clamp(23px, 4vw, 36px);
+  }
+
+  #coupleWelcomeScreen .welcome-date {
+    font-size: clamp(17px, 2.8vw, 25px);
+  }
+
+  #coupleWelcomeScreen .top-blessing,
+  #coupleWelcomeScreen .bottom-blessing {
+    font-size: 12px;
+  }
+
+  #coupleWelcomeScreen .gold-button {
+    min-height: 34px;
+    padding: 6px 16px;
+    margin: 2px 0;
+  }
+}
