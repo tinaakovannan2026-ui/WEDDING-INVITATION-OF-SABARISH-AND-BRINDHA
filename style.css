@@ -238,7 +238,7 @@ img {
 
 #coupleWelcomeScreen .top-blessing,
 #coupleWelcomeScreen .bottom-blessing {
-  color: #f4dba7;
+  color: #542033;
 
   font-family: var(--tamil-font);
   font-size: clamp(18px, 1.8vw, 25px);
