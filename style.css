@@ -238,7 +238,7 @@ img {
 
 #coupleWelcomeScreen .top-blessing,
 #coupleWelcomeScreen .bottom-blessing {
-  color: #F0C75E;
+  color: 	#A74760;
 
   font-family: var(--tamil-font);
   font-size: clamp(18px, 1.8vw, 25px);
@@ -358,9 +358,9 @@ img {
 
   background: linear-gradient(
     135deg,
-    #f3dfa8,
-    #c99d50 55%,
-    #f0d99e
+    	#A74760,
+    #873047 55%,
+    #702D45
   );
 
   box-shadow:
@@ -526,7 +526,7 @@ img {
 .vinayagar-screen .welcome-subtitle {
   margin: 8px 0;
 
-  color:   #F0C75E;
+  color:   	#A74760;
   font-family: var(--tamil-font);
   font-size: clamp(17px, 2vw, 22px);
   font-weight: 600;
