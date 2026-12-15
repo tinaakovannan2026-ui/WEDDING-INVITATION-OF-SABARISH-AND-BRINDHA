@@ -450,7 +450,7 @@ img {
   object-fit: contain;
   object-position: center;
 
-  opacity: .15;
+  opacity: .75;
 }
 
 .vinayagar-screen .welcome-decoration {
@@ -481,7 +481,7 @@ img {
 }
 
 .vinayagar-screen .tamil-blessing {
-  margin: 0 0 10px;
+  margin: 0 0 28px;
 
   color:  #D8A63E;
   font-family: var(--tamil-font);
@@ -497,7 +497,7 @@ img {
   place-items: center;
 
   height: clamp(200px, 32vh, 310px);
-  margin: 12px auto 15px;
+  margin: 0 auto 15px;
 }
 
 .vinayagar-screen .vinayagar-image {
@@ -1452,7 +1452,7 @@ img {
 
   .vinayagar-screen .vinayagar-container {
     height: clamp(175px, 27vh, 230px);
-    margin: 10px auto 15px;
+    margin: 0 auto 15px;
   }
 
   .vinayagar-screen .vinayagar-image {
