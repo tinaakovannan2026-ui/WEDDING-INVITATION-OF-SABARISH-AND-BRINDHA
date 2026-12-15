@@ -39,7 +39,7 @@ const eventData = {
     tamilDate: "தை மாதம் 13-ம் நாள், புதன்கிழமை",
     tamilTime: "மாலை 6:00 மணி முதல்",
     description:
-      "Join us for a beautiful evening celebrating Saharish and Brindha.",
+      "Join us for a beautiful evening celebrating Sabarish and Brindha.",
     tamilDescription:
       "சபரீஷ் மற்றும் பிருந்தாவின் திருமண வரவேற்பு விழாவில் குடும்பத்தினருடனும் நண்பர்களுடனும் கலந்து கொண்டு மணமக்களை வாழ்த்திட அன்புடன் அழைக்கிறோம்.",
     venue: MAIN_VENUE,
@@ -71,7 +71,7 @@ const eventData = {
     tamilDate: "தை மாதம் 14-ம் நாள், வியாழக்கிழமை",
     tamilTime: "காலை 9:30 மணி முதல் 11:00 மணிக்குள்",
     description:
-      "Witness the sacred wedding ceremony of Saharish and Brindha.",
+      "Witness the sacred wedding ceremony of Sabarish and Brindha.",
     tamilDescription:
       "இறையருளுடன் நடைபெறும் சபரீஷ் மற்றும் பிருந்தாவின் திருமண மங்கள நிகழ்வில் கலந்து கொண்டு மணமக்களை ஆசீர்வதிக்க அன்புடன் அழைக்கிறோம்.",
     venue: MAIN_VENUE,
