@@ -1827,11 +1827,29 @@ img {
   }
 }
 
-/* SECOND PAGE ONLY */
-#welcomeScreen {
+
+/* FIRST PAGE — DEEP ROSE ONLY */
+.vinayagar-screen {
   --gold: #873047;
   --light-gold: #A74760;
   --cream: #8F3D52;
   --muted-cream: #763044;
   --gold-border: rgba(135, 48, 71, 0.75);
+}
+
+.vinayagar-screen .welcome-subtitle {
+  color: #A74760;
+}
+
+.vinayagar-screen .ornament-divider {
+  color: #873047;
+}
+
+.vinayagar-screen .ornament-divider::before,
+.vinayagar-screen .ornament-divider::after {
+  background: linear-gradient(90deg, transparent, #873047);
+}
+
+.vinayagar-screen .invitation-button b {
+  color: #A74760;
 }
