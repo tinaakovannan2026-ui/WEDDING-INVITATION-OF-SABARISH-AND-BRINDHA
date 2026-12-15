@@ -461,7 +461,7 @@ img {
 
   transform: translateX(-50%);
 
-  color: var(--gold);
+  color:  #A94D62;
   font-size: 18px;
   letter-spacing: 12px;
   white-space: nowrap;
@@ -483,7 +483,7 @@ img {
 .vinayagar-screen .tamil-blessing {
   margin: 0 0 10px;
 
-  color: #f2d9a8;
+  color:  #C16A78;
   font-family: var(--tamil-font);
   font-size: clamp(18px, 2vw, 23px);
   font-weight: 700;
@@ -514,7 +514,7 @@ img {
 .vinayagar-screen .welcome-title {
   margin: 12px 0;
 
-  color: #f0d4ad;
+  color: #C16A78;
   font-family: var(--display-font);
   font-size: clamp(28px, 4vw, 42px);
   font-weight: 600;
@@ -526,7 +526,7 @@ img {
 .vinayagar-screen .welcome-subtitle {
   margin: 8px 0;
 
-  color: #f1c5d0;
+  color: #B94F68;
   font-family: var(--tamil-font);
   font-size: clamp(17px, 2vw, 22px);
   font-weight: 600;
