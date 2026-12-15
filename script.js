@@ -73,7 +73,7 @@ const eventData = {
     description:
       "Witness the sacred wedding ceremony of Saharish and Brindha.",
     tamilDescription:
-      "இறையருளுடன் நடைபெறும் சஹரிஷ் மற்றும் பிருந்தாவின் திருமண மங்கள நிகழ்வில் கலந்து கொண்டு மணமக்களை ஆசீர்வதிக்க அன்புடன் அழைக்கிறோம்.",
+      "இறையருளுடன் நடைபெறும் சபரீஷ் மற்றும் பிருந்தாவின் திருமண மங்கள நிகழ்வில் கலந்து கொண்டு மணமக்களை ஆசீர்வதிக்க அன்புடன் அழைக்கிறோம்.",
     venue: MAIN_VENUE,
     image: "muhurtham.jpeg",
     icon: "🪔"
