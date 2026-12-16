@@ -41,7 +41,7 @@ const eventData = {
     description:
       "Join us for a beautiful evening celebrating Sabarish and Brindha.",
     tamilDescription:
-      "சபரீஷ் மற்றும் பிருந்தாவின் திருமண வரவேற்பு விழாவில் குடும்பத்தினருடனும் நண்பர்களுடனும் கலந்து கொண்டு மணமக்களை வாழ்த்திட அன்புடன் அழைக்கிறோம்.",
+      "சபரிஷ் மற்றும் பிருந்தாவின் திருமண வரவேற்பு விழாவில் குடும்பத்தினருடனும் நண்பர்களுடனும் கலந்து கொண்டு மணமக்களை வாழ்த்திட அன்புடன் அழைக்கிறோம்.",
     venue: MAIN_VENUE,
     image: "reception.png",
     icon: "🪔"
@@ -73,7 +73,7 @@ const eventData = {
     description:
       "Witness the sacred wedding ceremony of Sabarish and Brindha.",
     tamilDescription:
-      "இறையருளுடன் நடைபெறும் சபரீஷ் மற்றும் பிருந்தாவின் திருமண மங்கள நிகழ்வில் கலந்து கொண்டு மணமக்களை ஆசீர்வதிக்க அன்புடன் அழைக்கிறோம்.",
+      "இறையருளுடன் நடைபெறும் சபரிஷ் மற்றும் பிருந்தாவின் திருமண மங்கள நிகழ்வில் கலந்து கொண்டு மணமக்களை ஆசீர்வதிக்க அன்புடன் அழைக்கிறோம்.",
     venue: MAIN_VENUE,
     image: "muhurtham.jpeg",
     icon: "🪔"
